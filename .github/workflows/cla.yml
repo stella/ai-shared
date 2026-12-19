@@ -24,7 +24,7 @@ jobs:
       contents: read
       checks: write # Reports the CLA check on the pull request and merge-group head.
       issues: write # Maintains the signing prompt.
-      pull-requests: read # Resolves the pull request of a triggering run.
+      pull-requests: write # Posts the CLA signing prompt on pull requests.
     if: >-
       !github.event.repository.private
       && (
@@ -41,7 +41,7 @@ jobs:
           )
         )
       )
-    uses: stella/.github/.github/workflows/cla.yml@2664e46f02aea7164ba71bcdd485a686166993a4
+    uses: stella/.github/.github/workflows/cla.yml@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
     with:
       # Automation accounts cannot sign a CLA, so any app that opens PRs here
       # has to be listed or its every PR fails the check permanently.
