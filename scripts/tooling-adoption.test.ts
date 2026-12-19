@@ -18,8 +18,8 @@ test("portable safety rules apply to source and every shared override", () => {
     expect.arrayContaining(portableSafetyPluginSpecifiers),
   );
   expect(config.rules).toMatchObject(portableSafetyRules);
-  expect(config.overrides).toHaveLength(library().overrides?.length ?? 0);
-  for (const override of config.overrides ?? []) {
+  expect(config.overrides).toHaveLength(library().overrides.length);
+  for (const override of config.overrides) {
     expect(override.rules).toMatchObject(portableSafetyRules);
   }
   expect(config.options).toEqual(library().options);

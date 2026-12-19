@@ -7,7 +7,7 @@ a CI failure or a reviewable diff, never silently. The guards:
   manifest, waterfall depth, and per-endpoint DB query budgets, checked by the
   route-smoke e2e suite.
 - Bundle-size budgets (`scripts/bundle-baseline.json`), enforced after the web build.
-- `require-loader-prefetch` oxlint rule: route suspense queries must start in the
+- `require-loader-prefetch` lint rule: route suspense queries must start in the
   route loader, not on component mount.
 - `x-db-queries` response header (dev/CI only): per-request DB query counter that
   feeds the network baseline's query budgets.
