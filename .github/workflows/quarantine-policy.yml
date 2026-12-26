@@ -15,4 +15,4 @@ jobs:
     if: github.repository == 'stella/ai-shared'
     permissions:
       contents: read
-    uses: stella/.github/.github/workflows/quarantine-policy.yml@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
+    uses: stella/.github/.github/workflows/quarantine-policy.yml@3696140ee165bd795c038c15e48d33806a8856ac
