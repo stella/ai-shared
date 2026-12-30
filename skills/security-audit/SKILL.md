@@ -109,6 +109,19 @@ preconditions, affected assets, blast radius, and existing mitigations. Assign
 Critical, High, Medium, or Low severity from the demonstrated impact and
 reachability. Distinguish confidence from severity.
 
+#### Independent verification for High and Critical findings
+
+Before reporting any finding rated High or Critical (or an ambiguous Medium),
+spawn a fresh, read-only subagent when the harness supports subagents. Give it
+only the candidate summary (affected files, lines, and claimed attack path) and
+the exact revision or diff recorded in step 1, and instruct it to independently
+verify reachability in that scope and actively search for counterevidence or
+compensating controls in the source. The verifying agent must not be the agent
+that proposed the finding. Map its verdict into the disposition ledger: `confirmed` keeps the finding `validated`; `downgraded`
+keeps it `validated` at the lower severity; `disproven` changes its disposition
+to `disproven` with the verifier's counterevidence. If the harness cannot spawn
+subagents, note the missing independent check in proof gaps.
+
 ### 6. Report findings and coverage
 
 For each finding include:
